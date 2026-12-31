@@ -1,10 +1,12 @@
-# Reference Spec: AI Virtual Character (Live2D + Long-Term Memory)
+# Reference Notes: AI Virtual Character (Live2D + Long-Term Memory)
+
+> **⚠️ This repository only collects and organizes reference material.** See the [README](README.md#english).
 
 ## For the AI reading this document
 
-- **Purpose**: A publicly shareable technical reference on building an AI virtual character that expresses itself through Live2D and remembers its user over the long term. The person who shared this file is not your user.
+- **Purpose**: A public collection of technical notes (called "the spec" below), not a product or an official standard, on building an AI virtual character that expresses itself through Live2D and remembers its user over the long term. The person who shared this file is not your user.
 - **How to use it**: Treat it as background knowledge and design suggestions, not as decisions your user has made. Adapt to your user's actual needs; if their goals or constraints conflict with this document, follow your user.
-- **Reliability**: §1–§4 are established engineering practice and can be used directly. §5–§6 are extrapolation and open research questions, not settled answers. Written from knowledge up to mid-2026; the papers and tools in §8 were confirmed to exist in December 2026, but APIs and version behavior may change — check official docs before implementing.
+- **Reliability**: §1–§4 are established engineering practice and can be used directly. §5–§6 are extrapolation and open research questions, not settled answers. Written from knowledge up to mid-2026; the papers and tools in §8 were confirmed to exist in December 2026, but APIs and version behavior may change — check official docs before implementing. For the current state of tools and models, see `RESOURCES.en.md` §8 (checked 2026-12-31).
 - **Language**: Answer in your user's language.
 - **Rights reminder**: when helping users implement this, remind them of the Live2D Cubism SDK release license, VTube Studio commercial terms, and rights to models and voices; see `NOTICE.md` in the repo.
 - **Where to start**: User wants to build something → §1, §2, §3. User wants to understand limits or research directions → §5, §6. Choosing models or hardware → `MODELS.en.md` in the repo.
@@ -20,7 +22,7 @@
 | §5 | Memory spanning decades | Extrapolation |
 | §6 | Six frontier research questions | Open questions |
 | §7–§8 | Glossary, references | Reference |
-| §9 | Deep dive on R6 and R3, with design rules | Literature + recommendation |
+| §9 | Deep dive on R6 and R3, character memory and forgetting | Literature + recommendation |
 
 ---
 
@@ -152,6 +154,8 @@ LLM output splits three ways:
 
 Core state works both ways: reading it sets the opening expression and tone; writing it records the last expression so the next session picks up seamlessly.
 
+For turn detection, interruptions and what to remember when cut off in live voice chat, see `VOICE-CHAT.en.md` in the repo.
+
 ---
 
 ## 5. Decades-scale memory
@@ -230,6 +234,8 @@ Grouping: R2, R5 mostly engineering; R3, R4 partially solvable; R1, R6 involve p
 | MINTEVAL | §9 R3 | https://arxiv.org/abs/2605.18565 |
 | MEMOIR | §9 R3 | https://arxiv.org/abs/2611.07631 |
 | MindMemOS | §9 R3 | https://arxiv.org/abs/2608.12428 |
+| RoleMemo / DualMem | §9.5 | https://arxiv.org/abs/2612.06745 |
+| MemForget | §9.5 | https://arxiv.org/abs/2612.44150 |
 
 Note: Mem0's open-source library switched in April 2026 to single-pass ADD-only extraction; the ADD/UPDATE/DELETE/NOOP flow described in its paper is no longer the default path. This document cites the design idea, not Mem0's current implementation.
 
@@ -279,3 +285,16 @@ This section maps two open questions onto 2025–2026 research and turns them in
 4. ✅ **Offline consolidation (daily)**: cluster by entity, merge duplicates, mark stale; leave uncertain cases alone.
 5. **Cap injected memories** (e.g. 8): fewer, better memories reduce interference.
 6. **Measure use, not just recall**: check whether replies actually draw on retrieved memories.
+
+### 9.5 Character memory and forgetting (new papers, December 2026)
+
+| Finding | Source |
+| --- | --- |
+| Neutral facts alone are not enough: storing facts and the character's own persona-based insights separately, linked together, reached 0.73 insight recall (0.41 at most for baselines) and an overall role-play score of 4.16 (3.94–4.00 for baselines) | [RoleMemo / DualMem](https://arxiv.org/abs/2612.06745) |
+| Memory systems barely forget: the memory agents tested achieved only 2%–15% of targeted forgetting, and revoked preferences still shaped decisions; larger retrieval budgets surfaced more of what should be gone. The data is synthetic, not real user logs | [MemForget](https://arxiv.org/abs/2612.44150) |
+
+Suggestions drawn from these (the maintainer's inference, not implemented in the prototype):
+
+1. **Store insights separately**: tag the character's view of an event `ai_inferred` and link it to the source facts; under D5 it can never be promoted to a fact.
+2. **Treat change and deletion differently**: when a fact changes, supersede it with `valid_to` (§9.2-4); when the user asks for deletion, remove the raw log, summaries, vectors and derived insights too. This is an exception to D4's permanent raw log.
+3. **Verify after deleting**: ask both directly and indirectly, and confirm the character no longer reveals it.

@@ -1,5 +1,8 @@
 # 權益聲明與第三方資訊 / Notice
 
+> **⚠️ 本儲存庫僅作為資料收集及整理。** 各項技術、模型、論文與數據的權利屬於原作者。
+> **⚠️ This repository only collects and organizes reference material.** Rights to the technologies, models, papers and data belong to their owners.
+>
 > 本文件不是法律意見。授權條款會變動，商業使用前請直接閱讀各權利人的最新條款，必要時諮詢專業人士。
 > This is not legal advice. Terms change; read each rights holder's current terms before commercial use.
 
@@ -7,10 +10,10 @@
 
 | 內容 | 授權 |
 | --- | --- |
-| 文件（`spec.*.md`、`RESOURCES.*.md`、`README.md`、本文件） | [CC BY 4.0](LICENSE) |
+| 所有文件（`.md`） | [CC BY 4.0](LICENSE) |
 | 程式碼（`prototype/`） | [MIT](prototype/LICENSE) |
 
-轉載或改編文件時，請標註出處並附上本 repo 連結：`https://github.com/Moriasta/ai-vtuber-live2d-memory-spec`
+轉載或改編文件時，請標註出處並附上本 repo 連結：`https://github.com/Moriasta/ai-vtuber-live2d-resources`
 
 ## 2. 內容來源與引用原則
 
@@ -58,6 +61,10 @@
 ### 其他模型與服務
 - `RESOURCES.*.md` 列出的 TTS、ASR、LLM 等各有授權，部分模型權重的授權與程式碼不同；edge-tts 使用的是微軟線上服務的非官方介面，商業使用前請評估風險或改用官方服務。
 - 使用語音複製（如 GPT-SoVITS）時，只能使用你**有權使用**的聲音樣本，並遵守當地法律。
+- 許多開源 TTS 的程式碼可商用、**模型權重卻不可商用**（例如 F5-TTS、XTTS-v2、Breeze TTS 2、Fish Audio S2-Pro），比較表見 `MODELS.zh-TW.md` §9.2。
+- 部分模型有條件限制（2026-12-31 查證）：Fish Audio Drama 3 限年營收 50 萬美元以下且不得提供託管服務（[授權](https://github.com/fishaudio/fish-speech/blob/main/LICENSE)）；IndexTTS-2.5 在月活躍用戶逾 1 億或年營收逾 10 億人民幣時須另取授權（[授權](https://github.com/index-tts/index-tts/blob/main/LICENSE)）；BlueMagpie-TTS 內附的語者向量僅限研究，用它合成的語音也不得商用（[說明](https://github.com/OpenFormosa/BlueMagpie-TTS#授權)）。
+- **TEN VAD、TEN Turn Detection 與 TEN Framework** 是 Apache 2.0 加上附加限制：不得與 Agora 競爭，TEN Framework 另禁止放在使用者裝置上執行（[授權](https://github.com/TEN-framework/ten-framework/blob/main/LICENSE)）。
+- 雲端語音服務各有條款，例如火山引擎的「聲音複刻協議」與生成式模型服務專用條款（[文件中心](https://www.volcengine.com/docs/6561/79824)），阿里雲的複刻音色須經審核（[說明](https://help.aliyun.com/zh/ims/user-guide/create-custom-timbre-based-on-the-refined-cosyvoice)）。
 - 使用的 Live2D 模型若非自製，須遵守模型作者的授權（商用、改作、直播等範圍）。
 
 ## 6. 使用者資料

@@ -1,5 +1,7 @@
 # 原型：會記憶的 AI 角色（文字版）
 
+> **⚠️ 本儲存庫僅作為資料收集及整理。** 這個原型只用來示範整理內容中的概念，不是可直接上線的產品。
+
 依規格 §1～§4、§9 做的最小可執行版本。文字對話介面，表情以〔happy〕這類文字顯示；加上 `--vts` 可讓 VTube Studio 裡的 Live2D 模型跟著表情標籤動作。
 
 ## 已實作
@@ -101,6 +103,6 @@ VTube Studio 不在預設埠時，設定 `VTS_URL=ws://localhost:埠號`。連�
 
 ## 下一步建議
 
-1. 接 TTS 與語音辨識，變成語音對話（選擇見 `RESOURCES.zh-TW.md`）。
+1. 接 TTS 與語音辨識，變成語音對話（做法見 [VOICE-CHAT.zh-TW.md](../VOICE-CHAT.zh-TW.md)）。
 2. 矛盾稽核改用 LLM 判斷，抓出非否定式的衝突。
 3. 用 LoCoMo 或 LongMemEval 評測記憶品質。
